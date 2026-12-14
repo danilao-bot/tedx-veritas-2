@@ -1,0 +1,306 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Brand Core Colors */
+  --tedx-red: #E62B1E;
+  --bg-dark: #000000;
+  --bg-light: #F2EFE9;
+  --text-dark: #000000;
+  --text-light: #F2EFE9;
+
+  /* Red Tonal Ramp */
+  --red-shade-1: #3A0A08;
+  --red-shade-2: #5C0D0A;
+  --red-shade-3: #8F1510;
+  --red-shade-4: #C21F17;
+  --red-shade-5: #E62B1E;
+  --red-shade-6: #FF5A4D;
+
+  /* Veritas Green (Used sparingly < 2%) */
+  --veritas-green: #1FA971;
+  --veritas-green-deep: #0B3B2A;
+
+  /* Fonts */
+  --font-heading: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+}
+
+html {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  font-family: var(--font-heading);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Accessible Red Focus Rings */
+:focus-visible {
+  outline: 2px solid var(--tedx-red) !important;
+  outline-offset: 3px !important;
+}
+
+/* Tap Target standard (min 44px on interactive controls) */
+button, a, input {
+  min-height: 44px;
+}
+
+.touch-target-44 {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/*
+ * Animated Wave Keyframes for Footer
+ * Seamless infinite loops
+ */
+@keyframes waveLoopBack {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-1800px, 0, 0);
+  }
+}
+
+@keyframes waveLoopFront {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-400px, -10px, 0);
+  }
+  100% {
+    transform: translate3d(-1800px, 0, 0);
+  }
+}
+
+.animate-wave-back {
+  animation: waveLoopBack 24s linear infinite;
+  will-change: transform;
+}
+
+.animate-wave-front {
+  animation: waveLoopFront 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Polaroids Carousel Styles */
+.pl-root {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #000000;
+  color: #F2EFE9;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  outline: none;
+  cursor: grab;
+}
+.pl-root[data-drag="1"] {
+  cursor: grabbing;
+}
+.pl-root:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--tedx-red);
+}
+.pl-string {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.pl-card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--pl-cw);
+  transform-origin: 50% 0;
+  will-change: transform;
+  cursor: inherit;
+}
+.pl-print {
+  margin-top: 10px;
+  background: #F4F1EA;
+  padding: 10px 10px 0;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.6), 0 20px 30px -15px rgba(0,0,0,0.8);
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.5s ease;
+}
+.pl-card[data-on="0"] .pl-print {
+  transform: scale(0.9);
+  filter: saturate(0.6) brightness(0.85);
+}
+.pl-shot {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #141414;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pl-shot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  filter: grayscale(100%) contrast(110%);
+}
+.pl-red-tint {
+  position: absolute;
+  inset: 0;
+  background: var(--tedx-red);
+  mix-blend-mode: multiply;
+  opacity: 0.15;
+  pointer-events: none;
+}
+.pl-placeholder-initials {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #F2EFE9;
+  opacity: 0.7;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pl-note {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+  font-family: ui-serif, Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.1;
+  color: #1a1a1a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Pegs in solid red */
+.pl-peg {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 10px;
+  height: 26px;
+  margin-left: -5px;
+  background: var(--tedx-red);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+.pl-peg::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 8px;
+  width: 2px;
+  height: 7px;
+  background: #3A0A08;
+}
+.pl-bar {
+  position: absolute;
+  left: clamp(16px, 4vw, 56px);
+  right: clamp(16px, 4vw, 56px);
+  bottom: clamp(20px, 4vh, 40px);
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 24px);
+  cursor: default;
+}
+.pl-cap {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding-bottom: 0.15em;
+}
+.pl-title {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  font-size: clamp(18px, 2.2vw, 26px);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #F2EFE9;
+}
+.pl-sub {
+  margin-top: 4px;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #a3a3a3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pl-count {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: #888888;
+}
+.pl-count b {
+  color: #F2EFE9;
+}
+.pl-btn {
+  appearance: none;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: #F2EFE9;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.pl-btn:hover {
+  background: var(--tedx-red);
+  border-color: var(--tedx-red);
+  color: #FFFFFF;
+}
+.pl-btn:focus-visible {
+  outline: 2px solid var(--tedx-red);
+  outline-offset: 2px;
+}
+.pl-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pl-print {
+    transition: none;
+  }
+}

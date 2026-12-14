@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="6" fill="#000000"/>
+  <text x="3" y="16" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="900" font-size="9" fill="#E62B1E" letter-spacing="-0.5">TEDx</text>
+  <text x="3" y="26" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="800" font-size="8" fill="#F2EFE9">VU</text>
+</svg>
