@@ -37,7 +37,7 @@ Built with Next.js 14 (App Router), TypeScript, Tailwind CSS and Framer Motion, 
 You need Node.js 18.17 or newer (20 recommended, see `.nvmrc`).
 
 ```bash
-git clone https://github.com/<your-username>/tedx-veritas-2.git
+git clone https://github.com/danilao-bot/tedx-veritas-2.git
 cd tedx-veritas-2
 npm install
 npm run dev
