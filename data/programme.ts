@@ -1,0 +1,138 @@
+﻿export interface ProgrammeSlot {
+  id: string;
+  slotNumber: string;
+  time: string;
+  title: string;
+  themeSeam: string;
+  description: string;
+  type: "session" | "ceremony" | "keynote" | "networking" | "workshop" | "pitch" | "panel";
+}
+
+export const PROGRAMME_DATA: ProgrammeSlot[] = [
+  {
+    id: "slot-01",
+    slotNumber: "01",
+    time: "TBA",
+    title: "Registration & Welcome",
+    themeSeam: "The Gateway Gap",
+    description: "Accreditation, delegate welcome kit collection, badging, and entrance through the thematic portal.",
+    type: "ceremony",
+  },
+  {
+    id: "slot-02",
+    slotNumber: "02",
+    time: "TBA",
+    title: "Opening Ceremony",
+    themeSeam: "The Prologue",
+    description: "Welcome address from Veritas University leadership and the TEDx Curatorial Board setting the stage for Hidden Gaps.",
+    type: "ceremony",
+  },
+  {
+    id: "slot-03",
+    slotNumber: "03",
+    time: "TBA",
+    title: "Keynote 1",
+    themeSeam: "Uncovering the Unseen",
+    description: "Opening keynote laying bare the invisible frameworks shaping national decisions and personal destinies.",
+    type: "keynote",
+  },
+  {
+    id: "slot-04",
+    slotNumber: "04",
+    time: "TBA",
+    title: "TEDx Talks Session 1",
+    themeSeam: "The Divide Between Knowing & Understanding",
+    description: "Three rapid-fire signature TEDx talks addressing systemic neglect and overlooked realities.",
+    type: "session",
+  },
+  {
+    id: "slot-05",
+    slotNumber: "05",
+    time: "TBA",
+    title: "Coffee / Networking Break",
+    themeSeam: "Colliding Perspectives",
+    description: "Interactive intermission connecting delegates, student thinkers, academics, and guests.",
+    type: "networking",
+  },
+  {
+    id: "slot-06",
+    slotNumber: "06",
+    time: "TBA",
+    title: "Panel 1: Technology, Ethics & Lived Realities",
+    themeSeam: "The Computational Chasm",
+    description: "Cross-disciplinary leaders examining where algorithm-driven modernization collides with human needs.",
+    type: "panel",
+  },
+  {
+    id: "slot-07",
+    slotNumber: "07",
+    time: "TBA",
+    title: "TEDx Talks Session 2",
+    themeSeam: "The Gaps Within Ourselves",
+    description: "Intimate and transformative explorations of internal limits, mental resilience, and personal reinvention.",
+    type: "session",
+  },
+  {
+    id: "slot-08",
+    slotNumber: "08",
+    time: "TBA",
+    title: "Interactive Masterclass & Workshop",
+    themeSeam: "Closing the Intention-Action Divide",
+    description: "Hands-on problem framing session challenging participants to design solutions for overlooked community gaps.",
+    type: "workshop",
+  },
+  {
+    id: "slot-09",
+    slotNumber: "09",
+    time: "TBA",
+    title: "Lunch & Curated Networking",
+    themeSeam: "Shared Commons",
+    description: "Communal lunch, acoustic music performances, and structured dialogue prompts around the theme.",
+    type: "networking",
+  },
+  {
+    id: "slot-10",
+    slotNumber: "10",
+    time: "TBA",
+    title: "Keynote 2: The Future We Overlook",
+    themeSeam: "Emerging Horizons",
+    description: "Visionary address exploring the untapped reservoir of youth agency, research, and grassroots innovation.",
+    type: "keynote",
+  },
+  {
+    id: "slot-11",
+    slotNumber: "11",
+    time: "TBA",
+    title: "TEDx Talks Session 3",
+    themeSeam: "Opportunity, Access & Systemic Design",
+    description: "Final sequence of provocative talks dissecting why access remains the critical missing link.",
+    type: "session",
+  },
+  {
+    id: "slot-12",
+    slotNumber: "12",
+    time: "TBA",
+    title: "Student Showcase & Hackathon Pitch",
+    themeSeam: "Youthful Ingenuity",
+    description: "Selected Veritas University students and young builders pitching unconventional solutions to real problems.",
+    type: "pitch",
+  },
+  {
+    id: "slot-13",
+    slotNumber: "13",
+    time: "TBA",
+    title: "Panel 2: Cultural Identity & The Power of Truth",
+    themeSeam: "Reclaiming the Narrative",
+    description: "Writers, artists, and media practitioners dismantling stereotypes to amplify honest African voices.",
+    type: "panel",
+  },
+  {
+    id: "slot-14",
+    slotNumber: "14",
+    time: "TBA",
+    title: "Closing Remarks, Networking & Photo Session",
+    themeSeam: "The New Horizon",
+    description: "Concluding charge from the curatorial team, commemorative group photo, and community send-off.",
+    type: "ceremony",
+  },
+];
